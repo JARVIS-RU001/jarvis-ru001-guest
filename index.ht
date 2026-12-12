@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>JARVIS RU001 – Gäste-WLAN</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #292929 0%, #080808 75%);
+  color: #eee;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+}
+
+.portal {
+  width: 100%;
+  max-width: 760px;
+  padding: 35px 25px;
+  text-align: center;
+  background: linear-gradient(145deg,#292929,#080808,#181818);
+  border: 2px solid #a9a9a9;
+  border-radius: 18px;
+  box-shadow: 0 0 25px #e00000, inset 0 0 25px #111;
+}
+
+.logo {
+  font-size: clamp(35px,8vw,65px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 4px;
+  color: #eee;
+  text-shadow: 0 0 12px #f00;
+}
+
+.subtitle {
+  color: #ff2020;
+  letter-spacing: 5px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.wifi {
+  font-size: 65px;
+  color: #ff1717;
+  margin: 25px;
+  text-shadow: 0 0 20px red;
+}
+
+h1 {
+  font-size: clamp(30px,7vw,48px);
+  margin: 10px 0;
+  text-shadow: 0 0 12px #f00;
+}
+
+.description {
+  color: #ccc;
+  line-height: 1.7;
+  margin: 20px auto;
+}
+
+.terms {
+  text-align: left;
+  border: 1px solid #777;
+  border-left: 4px solid red;
+  padding: 20px;
+  margin: 25px 0;
+  background: #111;
+  line-height: 1.6;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 16px;
+}
+
+input { accent-color: red; width: 20px; height: 20px; }
+
+button {
+  width: 100%;
+  padding: 18px;
+  border: 2px solid #ff3030;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#500000,#e00000,#500000);
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 18px #e00000;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+footer {
+  margin-top: 30px;
+  color: #999;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+#message { color: #ff5555; margin-top: 15px; }
+</style>
+</head>
+
+<body>
+<main class="portal">
+
+  <div class="logo">JARVIS</div>
+  <div class="subtitle">RU001 · GHOST SYSTEM</div>
+
+  <div class="wifi">◉</div>
+
+  <h1>WILLKOMMEN</h1>
+
+  <p class="description">
+    Willkommen im JARVIS-Gästenetzwerk.<br>
+    Sicher verbunden. Willkommen bei Ghost.
+  </p>
+
+  <section class="terms">
+    <strong style="color:#ff3030">
+      NUTZUNGSBEDINGUNGEN
+    </strong>
+    <p>
+      Bitte nutze dieses Gästenetzwerk verantwortungsvoll.
+      Es ist für den privaten Internetzugang vorgesehen.
+      Beachte geltendes Recht und respektiere die Privatsphäre
+      anderer Nutzer.
+    </p>
+  </section>
+
+  <label>
+    <input type="checkbox" id="accept">
+    Ich habe die Hinweise gelesen.
+  </label>
+
+  <button id="start" disabled>
+    JARVIS · WILLKOMMEN
+  </button>
+
+  <div id="message"></div>
+
+  <footer>
+    JARVIS RU001 · BLACK METALLIC EDITION<br>
+    SECURE GUEST NETWORK
+  </footer>
+
+</main>
+
+<script>
+const checkbox = document.getElementById("accept");
+const button = document.getElementById("start");
+const message = document.getElementById("message");
+
+checkbox.addEventListener("change", () => {
+  button.disabled = !checkbox.checked;
+});
+
+button.addEventListener("click", () => {
+  message.textContent =
+    "Willkommen im JARVIS-Gästenetzwerk!";
+});
+</script>
+
+</body>
+</html>
